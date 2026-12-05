@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AGENT PROTOCOL — 无畏契约特工人格匹配</title>
+<meta name="description" content="用 6 个战术人格维度、18 道必做情境题匹配 30 位无畏契约特工原型，另有 3 道选做的瘤子题。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#" id="brandHome" aria-label="返回首页">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text">AGENT<span>PROTOCOL</span></span>
+  </a>
+  <div class="top-right">
+    <span class="status"><i></i>SYSTEM ONLINE</span>
+    <button class="btn-ghost" id="btnAbout">方法论</button>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ================= 首页 ================= -->
+  <section class="screen is-active" id="screenIntro">
+    <div class="intro">
+      <div class="intro-copy">
+        <p class="eyebrow"><span></span>UNOFFICIAL FAN PROJECT / 特工人格档案</p>
+        <h1>你，是哪个<br /><em>特工原型</em>？</h1>
+        <p class="lede">
+          把 MBTI 的二分法拆成 6 个能直接观察到的战术行为维度，
+          用 18 道战场情境题，把你的决策习惯和 30 位特工逐一比对。
+          你拿到的是一个<strong>匹配度</strong>，而不是一个标签。
+          最后还有 3 道<strong>选做</strong>的瘤子题，只影响一个小彩蛋，不影响特工匹配结果。
+        </p>
+
+        <div class="stats">
+          <div class="stat"><b>18+3</b><span>情境题 · 3 道选做</span></div>
+          <div class="stat"><b>06</b><span>战术维度</span></div>
+          <div class="stat"><b>30</b><span>特工原型</span></div>
+          <div class="stat"><b>~3</b><span>分钟</span></div>
+        </div>
+
+        <div class="intro-actions">
+          <button class="btn-primary" id="btnStart"><span>开始匹配</span><i aria-hidden="true">→</i></button>
+          <button class="btn-outline" id="btnAbout2">先看方法论</button>
+        </div>
+        <p class="intro-note">18 题必做 + 3 题选做 · 四档强度 · 约 3 分钟</p>
+      </div>
+
+      <div class="intro-visual">
+        <div class="scanner">
+          <div class="scanner-ring"></div>
+          <div class="scanner-ring inner"></div>
+          <div class="scanner-ticks"></div>
+          <div class="scanner-sweep"></div>
+          <div class="scanner-core">
+            <span class="core-label">AGENT</span>
+            <span class="cycle-name" id="cycleName">JETT</span>
+            <span class="cycle-role" id="cycleRole">DUELIST</span>
+          </div>
+          <span class="corner tl"></span>
+          <span class="corner tr"></span>
+          <span class="corner bl"></span>
+          <span class="corner br"></span>
+        </div>
+        <div class="visual-foot">
+          <span><i></i>LIVE MATCHING</span>
+          <span>30 AGENTS / 6 AXES</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="name-strip" id="nameStrip" aria-hidden="true"></div>
+  </section>
+
+  <!-- ================= 答题 ================= -->
+  <section class="screen" id="screenQuiz">
+    <div class="quiz-wrap">
+      <div class="quiz-top">
+        <div class="q-counter">
+          <span id="qCounterNum">01</span>
+          <span class="divider">/</span>
+          <span class="total" id="qCounterTotal">21</span>
+        </div>
+        <div class="q-axis">
+          <span class="q-axis-tag" id="qAxisTag">锋度 // EDGE</span>
+          <span class="q-axis-poles" id="qAxisPoles">布防 ／ 突前</span>
+        </div>
+      </div>
+
+      <div class="seg-bar" id="segBar" aria-hidden="true"></div>
+
+      <div class="q-card" id="qCard">
+        <div class="scene">
+          <span class="scene-tag">SCENARIO</span>
+          <p id="sceneText"></p>
+        </div>
+        <div class="options" id="options"></div>
+      </div>
+
+      <div class="quiz-foot">
+        <button class="btn-text" id="btnBack">← 上一题</button>
+        <span class="key-hint">按 <kbd>1</kbd>–<kbd>4</kbd> 快速作答</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 结果 ================= -->
+  <section class="screen" id="screenResult">
+    <div class="result-wrap" id="resultBody"></div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ================= 方法论弹窗 ================= -->
+<div class="modal" id="aboutModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+  <div class="modal-card">
+    <button class="modal-close" id="btnAboutClose" aria-label="关闭">×</button>
+    <p class="eyebrow"><span></span>METHODOLOGY / 设计说明</p>
+    <h2 id="aboutTitle">这套测试是怎么被设计出来的</h2>
+
+    <h3><b>01</b> 从 MBTI 里拆出四条可复用的规则</h3>
+    <ul class="doc-list">
+      <li><strong>二分对立</strong>：把连续分布的人格切成两根极性轴，描述的是「偏好」而不是「能力」。</li>
+      <li><strong>强制选择</strong>：每题只给两个方向，逼出真实倾向。允许「两边都不舒服」，但不允许「都行」。</li>
+      <li><strong>多题聚合</strong>：同一维度重复测量，用总分抵消单题带来的噪声。</li>
+      <li><strong>类型叙事</strong>：把连续分数离散成可记忆的标签，换取传播力和自我投射。</li>
+    </ul>
+    <p class="doc-note">MBTI 的代价也很明确：轴间相关、巴纳姆效应、重测稳定性一般。所以这里保留它的结构，但把输出从「你就是 X」改成「你和谁最像，像多少」。</p>
+
+    <h3><b>02</b> 改造成 6 个战术维度</h3>
+    <table class="doc-table">
+      <thead><tr><th>维度</th><th>正极</th><th>负极</th><th>在游戏里看什么</th></tr></thead>
+      <tbody>
+        <tr><td>锋度 EDGE</td><td>突前</td><td>布防</td><td>你把自己放在队伍最前面，还是先站住一个位置</td></tr>
+        <tr><td>洞察 INSIGHT</td><td>直觉</td><td>实感</td><td>你靠感觉读局，还是靠脚步、道具、人数这些细节</td></tr>
+        <tr><td>决断 JUDGMENT</td><td>理性</td><td>共情</td><td>决策时先算收益，还是先把队友的状态算进去</td></tr>
+        <tr><td>节奏 TEMPO</td><td>结构</td><td>即兴</td><td>你执行预设流程，还是边打边改</td></tr>
+        <tr><td>胆量 GUTS</td><td>冒险</td><td>稳健</td><td>你愿意用风险换节奏，还是先算最坏结果</td></tr>
+        <tr><td>号召 RALLY</td><td>主导</td><td>协作</td><td>你接过指挥权，还是做好自己那一环</td></tr>
+      </tbody>
+    </table>
+
+    <h3><b>03</b> 为什么是 18+3 题</h3>
+    <ul class="doc-list">
+      <li><strong>每题四档，落在同一根轴上</strong>：强 A / 偏 A / 偏 B / 强 B 分别记为 −1 / −0.5 / +0.5 / +1，既保留强制选择，又能表达强度，不需要「都行」这种无效答案。</li>
+      <li><strong>分辨率</strong>：单维 3 题合计 13 个层级（−1 到 +1，步长 1/6），六维得分向量 13⁶ ≈ 483 万种；必做部分作答组合 4¹⁸ ≈ 687 亿种，远高于区分 30 位特工所需。</li>
+      <li><strong>信度取舍</strong>：单维 3 题时内部一致性大约在 α ≈ 0.55–0.7。四档比二选一多一层强度信息，能减少「要么极左要么极右」的失真，但不能替代题量。</li>
+      <li><strong>最后 3 题选做</strong>：只计算瘤子程度（0–100），不进入六维、不参与特工匹配；不想做可以直接选「不做」跳到结果。</li>
+      <li><strong>完成率优先</strong>：必做 18 题约 2–3 分钟，加做选做题约 3–4 分钟，四档的阅读量仍然可控。</li>
+      <li><strong>上下界</strong>：少于 12 道匹配题（每维 2 题）分辨率不足且更容易出现 0 分；多于 36 题精度收益递减。想更稳时，优先把每维加到 5 题。</li>
+    </ul>
+    <p class="doc-note">结论：18 道必做题是「完成率优先、但保留强度信息」的主测试；3 道瘤子题选做，不影响特工匹配结果。</p>
+
+    <h3><b>04</b> 匹配是怎么算的</h3>
+    <ul class="doc-list">
+      <li>30 位特工由同一套六维向量标注，取值 −1 到 +1，代表该特工在维度上的典型倾向。</li>
+      <li>你的作答按维度求和并归一化，同样落在 −1 到 +1；再映射出决斗者、先锋、控场者、哨卫四个位置的位置倾向。</li>
+      <li>单个特工的得分 = 0.58 × 行为相似度 + 0.42 × 位置倾向，再乘以位置闸门系数。行为相似度 = 0.62 × 余弦相似度 + 0.38 × 距离接近度。</li>
+      <li>位置闸门用于兜底：突前与冒险信号都很强时，哨卫类权重降到 30%，避免「第一个进点却匹配守点角色」；反之守点信号很强时，决斗者同样会被降权。</li>
+      <li>最终输出 Top1、位置矩阵（四个位置各自的最佳特工）与 30 位全量排行，并给出维度层面的共识点与摩擦点。</li>
+    </ul>
+
+    <p class="fine-print">本项目为非官方同人作品，与 Riot Games 无关。特工名称、立绘素材与世界观版权归 Riot Games 所有（立绘经 valorant-api.com 获取）。结果仅用于娱乐与自我观察。</p>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/collect.js"></script>
+</body>
+</html>
